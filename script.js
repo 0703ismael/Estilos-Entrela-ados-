@@ -1,12 +1,12 @@
-const SENHA_ADMIN = "1234";
-const CHAVE_SERVICOS = "estilos_entrelacados_servicos_v1";
+const SENHA_ADMIN = "DEUS123";
+const CHAVE_SERVICOS = "estilos_entrelacados_servicos_v2";
 const CHAVE_CANAIS = "estilos_entrelacados_canais_v1";
 
 const servicosPadrao = [
-    { id: 1, nome: "Box Braids", preco: "R$ 140,00" },
-    { id: 2, nome: "Knotless", preco: "R$ 170,00" },
-    { id: 3, nome: "Nagô", preco: "R$ 90,00" },
-    { id: 4, nome: "Fulani Braids", preco: "R$ 160,00" }
+    { id: 1, nome: "Box Braids", preco: "R$ 140,00", fotoUrl: "" },
+    { id: 2, nome: "Knotless", preco: "R$ 170,00", fotoUrl: "" },
+    { id: 3, nome: "Nagô", preco: "R$ 90,00", fotoUrl: "" },
+    { id: 4, nome: "Fulani Braids", preco: "R$ 160,00", fotoUrl: "" }
 ];
 
 const canaisPadrao = {
@@ -47,7 +47,12 @@ function renderizarServicos() {
     servicos.forEach((item) => {
         const card = document.createElement("div");
         card.className = "card-servico";
+        const imagemHtml = item.fotoUrl
+            ? `<img src="${item.fotoUrl}" alt="${item.nome}" class="foto-servico">`
+            : "";
+
         card.innerHTML = `
+            ${imagemHtml}
             <h3>${item.nome}</h3>
             <p class="preco-servico">${item.preco}</p>
             <button type="button" class="btn-selecionar" onclick="selecionarTranca('${item.nome.replace(/'/g, "\\'")}')">
@@ -66,7 +71,7 @@ function renderizarServicos() {
         linhaAdmin.innerHTML = `
             <div>
                 <strong>${item.nome}</strong>
-                <span>${item.preco}</span>
+                <span>${item.preco}${item.fotoUrl ? " • Com foto" : ""}</span>
             </div>
             <button type="button" class="btn-remover" onclick="removerServico(${item.id})">Excluir</button>
         `;
@@ -124,9 +129,11 @@ function salvarConfigCanais() {
 function adicionarServico() {
     const nomeInput = document.getElementById("novoNome");
     const precoInput = document.getElementById("novoPreco");
+    const fotoInput = document.getElementById("novaFotoUrl");
 
     const nome = nomeInput.value.trim();
     const preco = precoInput.value.trim();
+    const fotoUrl = fotoInput.value.trim();
 
     if (!nome || !preco) {
         alert("Preencha o nome da trança e o valor.");
@@ -136,7 +143,8 @@ function adicionarServico() {
     servicos.push({
         id: Date.now(),
         nome,
-        preco
+        preco,
+        fotoUrl
     });
 
     salvarServicos();
@@ -144,6 +152,7 @@ function adicionarServico() {
 
     nomeInput.value = "";
     precoInput.value = "";
+    fotoInput.value = "";
 }
 
 function removerServico(id) {
