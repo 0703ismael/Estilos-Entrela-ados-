@@ -1,3 +1,35 @@
+:root {
+    --bg-pagina: #120f0d;
+    --bg-superficie: rgba(25, 20, 16, 0.92);
+    --bg-card: #1c1612;
+    --bg-moldura-foto: #14100d;
+    --bg-secao-destaque: #191410;
+    --bg-input: #120f0d;
+    --texto-principal: #f7f1ea;
+    --texto-secundario: #cbbba9;
+    --destaque: #e5b37c;
+    --destaque-forte: #c97b45;
+    --borda-suave: rgba(229, 179, 124, 0.18);
+    --sombra-card: 0 12px 28px rgba(0, 0, 0, 0.35);
+    --hero-gradiente: radial-gradient(circle at top, #362214 0%, #120f0d 72%);
+}
+
+body.tema-dia {
+    --bg-pagina: #fbf7f2;
+    --bg-superficie: rgba(255, 252, 248, 0.94);
+    --bg-card: #ffffff;
+    --bg-moldura-foto: #f3ece3;
+    --bg-secao-destaque: #f4ece2;
+    --bg-input: #ffffff;
+    --texto-principal: #231912;
+    --texto-secundario: #5e4c3e;
+    --destaque: #8c4f27;
+    --destaque-forte: #a85b28;
+    --borda-suave: rgba(140, 79, 39, 0.2);
+    --sombra-card: 0 10px 24px rgba(54, 34, 20, 0.08);
+    --hero-gradiente: radial-gradient(circle at top, #f0dfd0 0%, #fbf7f2 72%);
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -5,10 +37,22 @@
     font-family: "Segoe UI", Arial, sans-serif;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    background-color: #12100e;
-    color: #f5f0eb;
-    line-height: 1.5;
+    background-color: var(--bg-pagina);
+    color: var(--texto-principal);
+    line-height: 1.55;
+    transition: background-color 0.25s ease, color 0.25s ease;
+    overflow-x: hidden;
+}
+
+.ornamento-topo {
+    height: 4px;
+    width: 100%;
+    background: linear-gradient(90deg, #7a4a2e, #e5b37c, #c97b45, #7a4a2e);
 }
 
 .navbar {
@@ -16,134 +60,225 @@ body {
     top: 0;
     z-index: 50;
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    padding: 16px 24px;
-    background: rgba(24, 20, 17, 0.92);
+    gap: 12px;
+    padding: 14px clamp(14px, 4vw, 32px);
+    background: var(--bg-superficie);
     backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid var(--borda-suave);
+}
+
+.marca-grupo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.simbolo-marca {
+    color: var(--destaque);
+    font-size: 1.1rem;
 }
 
 .marca-texto {
-    font-size: 1.15rem;
+    font-size: clamp(1rem, 2.2vw, 1.25rem);
     font-weight: 700;
     letter-spacing: 0.4px;
-    color: #f5d0a9;
+    color: var(--destaque);
+}
+
+.acoes-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn-tema {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--borda-suave);
+    background: var(--bg-card);
+    color: var(--texto-principal);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-tema:hover {
+    transform: translateY(-1px);
+    border-color: var(--destaque);
 }
 
 .btn-admin-moderno {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 10px 18px;
+    padding: 9px 18px;
     border-radius: 999px;
-    border: 1px solid rgba(245, 208, 169, 0.35);
-    background: linear-gradient(135deg, #2b211a 0%, #4a2e1b 100%);
+    border: 1px solid var(--borda-suave);
+    background: linear-gradient(135deg, #5c3720 0%, #8c4f27 100%);
     color: #fff8f0;
     font-size: 0.9rem;
     font-weight: 600;
     cursor: pointer;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn-admin-moderno:hover {
     transform: translateY(-1px);
-    border-color: #f5d0a9;
-    box-shadow: 0 10px 22px rgba(122, 74, 46, 0.45);
-}
-
-.btn-admin-moderno:active {
-    transform: scale(0.98);
+    box-shadow: 0 8px 20px rgba(140, 79, 39, 0.35);
 }
 
 .hero-clean {
-    padding: 64px 24px;
+    padding: clamp(44px, 8vw, 76px) clamp(16px, 4vw, 28px);
     text-align: center;
-    background: radial-gradient(circle at top, #2c1d13 0%, #12100e 72%);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    background: var(--hero-gradiente);
+    border-bottom: 1px solid var(--borda-suave);
 }
 
 .badge-studio {
     display: inline-block;
-    padding: 6px 14px;
+    padding: 6px 16px;
     border-radius: 999px;
-    background: rgba(212, 163, 115, 0.16);
-    color: #e6b88a;
-    font-size: 0.8rem;
+    border: 1px solid var(--borda-suave);
+    background: rgba(229, 179, 124, 0.12);
+    color: var(--destaque);
+    font-size: 0.82rem;
     font-weight: 600;
     margin-bottom: 14px;
 }
 
 .hero-conteudo h1 {
-    font-size: 2rem;
-    max-width: 680px;
+    font-size: clamp(1.55rem, 4vw, 2.35rem);
+    max-width: 720px;
     margin: 0 auto 12px;
 }
 
 .hero-conteudo p {
-    color: #c8bdb2;
-    max-width: 540px;
+    color: var(--texto-secundario);
+    font-size: clamp(0.95rem, 2vw, 1.08rem);
+    max-width: 580px;
     margin: 0 auto;
+}
+
+.divisor-ornamental {
+    margin-top: 20px;
+    color: var(--destaque);
+    font-size: 1rem;
+    letter-spacing: 6px;
+    opacity: 0.85;
 }
 
 .container {
-    max-width: 980px;
+    width: 100%;
+    max-width: 1140px;
     margin: 0 auto;
-    padding: 48px 20px;
+    padding: clamp(32px, 6vw, 56px) clamp(14px, 4vw, 24px);
 }
 
 .bg-escuro {
-    background: #1a1613;
-    border-radius: 16px;
-    margin-bottom: 40px;
+    width: min(920px, calc(100% - clamp(24px, 5vw, 48px)));
+    background: var(--bg-secao-destaque);
+    border: 1px solid var(--borda-suave);
+    border-radius: 20px;
+    margin: 0 auto clamp(32px, 6vw, 56px);
+    box-shadow: var(--sombra-card);
+}
+
+.cabecalho-secao {
+    text-align: center;
+    margin-bottom: 28px;
 }
 
 .titulo-secao {
     text-align: center;
-    margin-bottom: 28px;
-    font-size: 1.55rem;
-    color: #f5d0a9;
+    margin-bottom: 8px;
+    font-size: clamp(1.35rem, 3vw, 1.75rem);
+    color: var(--destaque);
 }
 
+.subtitulo-secao {
+    color: var(--texto-secundario);
+    font-size: 0.92rem;
+}
+
+/* Grade responsiva: organiza automaticamente as fotos em colunas iguais em qualquer tela */
 .grid-servicos {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 18px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+    gap: 20px;
+    align-items: stretch;
 }
 
 .card-servico {
-    background: #1e1915;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 14px;
-    padding: 22px;
+    background: var(--bg-card);
+    border: 1px solid var(--borda-suave);
+    border-radius: 16px;
+    padding: 16px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 14px;
+    gap: 12px;
+    box-shadow: var(--sombra-card);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.card-servico:hover {
+    transform: translateY(-3px);
+    border-color: var(--destaque);
+}
+
+/* Moldura fixa de tamanho idêntico para todas as fotos, exibindo a imagem por completo */
+.moldura-foto {
+    width: 100%;
+    height: 250px;
+    background-color: var(--bg-moldura-foto);
+    border: 1px solid var(--borda-suave);
+    border-radius: 12px;
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
 }
 
 .foto-servico {
     width: 100%;
-    height: 170px;
-    object-fit: cover;
-    border-radius: 10px;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 8px;
+    display: block;
+}
+
+.card-servico h3 {
+    font-size: 1.08rem;
+    color: var(--texto-principal);
 }
 
 .preco-servico {
-    font-size: 1.2rem;
+    font-size: 1.22rem;
     font-weight: 700;
-    color: #e6b88a;
+    color: var(--destaque);
 }
 
 .btn-selecionar {
-    padding: 10px 14px;
+    width: 100%;
+    padding: 11px 14px;
     border-radius: 10px;
     border: none;
     background: #7a4a2e;
     color: #fff;
     font-weight: 600;
     cursor: pointer;
+    transition: background-color 0.2s ease;
 }
 
 .btn-selecionar:hover {
@@ -154,7 +289,7 @@ body {
     display: flex;
     flex-direction: column;
     gap: 14px;
-    max-width: 540px;
+    max-width: 560px;
     margin: 0 auto;
 }
 
@@ -164,9 +299,10 @@ body {
     width: 100%;
     padding: 12px 14px;
     border-radius: 10px;
-    border: 1px solid #3a312b;
-    background: #12100e;
-    color: #fff;
+    border: 1px solid var(--borda-suave);
+    background: var(--bg-input);
+    color: var(--texto-principal);
+    font-size: 0.96rem;
 }
 
 .form-style textarea {
@@ -175,14 +311,14 @@ body {
 }
 
 .label-canal {
-    font-size: 0.92rem;
-    color: #e6b88a;
+    font-size: 0.94rem;
+    color: var(--destaque);
     font-weight: 600;
 }
 
 .opcoes-canal {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
     gap: 12px;
 }
 
@@ -193,33 +329,44 @@ body {
     gap: 8px;
     padding: 12px;
     border-radius: 10px;
-    border: 1px solid #3a312b;
-    background: #12100e;
+    border: 1px solid var(--borda-suave);
+    background: var(--bg-input);
+    color: var(--texto-principal);
     cursor: pointer;
     font-weight: 600;
 }
 
 .canal-card.ativo {
-    border-color: #e6b88a;
-    background: rgba(230, 184, 138, 0.14);
-    color: #f5d0a9;
+    border-color: var(--destaque);
+    background: rgba(229, 179, 124, 0.15);
+    color: var(--destaque);
 }
 
 .btn-send {
     padding: 14px;
     border-radius: 10px;
     border: none;
-    background: #c87d4b;
+    background: var(--destaque-forte);
     color: #fff;
     font-size: 1rem;
     font-weight: 700;
     cursor: pointer;
+    transition: opacity 0.2s ease;
 }
 
 .btn-send:hover {
-    background: #d98b57;
+    opacity: 0.92;
 }
 
+.rodape {
+    text-align: center;
+    padding: 24px 16px 34px;
+    color: var(--texto-secundario);
+    font-size: 0.9rem;
+    border-top: 1px solid var(--borda-suave);
+}
+
+/* Modal Admin */
 .modal {
     display: none;
     position: fixed;
@@ -234,54 +381,40 @@ body {
 .modal-content {
     position: relative;
     width: 100%;
-    max-width: 480px;
+    max-width: 460px;
     max-height: 88vh;
     overflow-y: auto;
-    background: #1d1815;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: var(--bg-card);
+    color: var(--texto-principal);
+    border: 1px solid var(--borda-suave);
     border-radius: 16px;
     padding: 24px;
 }
 
 .close {
     position: absolute;
-    top: 14px;
+    top: 12px;
     right: 18px;
     font-size: 1.6rem;
     cursor: pointer;
 }
 
-.aviso-publicacao {
-    margin-top: 8px;
-    padding: 10px 12px;
-    border-radius: 8px;
-    background: rgba(230, 184, 138, 0.12);
-    color: #e8d8c8;
-    font-size: 0.85rem;
-}
-
 .bloco-config {
     margin-top: 18px;
     padding-top: 16px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid var(--borda-suave);
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
 
-.modal-content input,
-.caixa-codigo {
+.modal-content input {
     width: 100%;
     padding: 10px 12px;
     border-radius: 8px;
-    border: 1px solid #3a312b;
-    background: #12100e;
-    color: #fff;
-}
-
-.caixa-codigo {
-    font-family: monospace;
-    font-size: 0.78rem;
+    border: 1px solid var(--borda-suave);
+    background: var(--bg-input);
+    color: var(--texto-principal);
 }
 
 .btn-primario,
@@ -296,23 +429,25 @@ body {
 }
 
 .btn-primario { background: #7a4a2e; }
-.btn-secundario { background: #3b3530; }
+.btn-secundario { background: #5a5049; }
 .btn-sucesso { background: #28a745; }
 
 .item-edicao {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
     margin-top: 12px;
     padding: 10px 12px;
     border-radius: 8px;
-    background: #14110f;
+    background: var(--bg-moldura-foto);
+    border: 1px solid var(--borda-suave);
 }
 
 .item-edicao span {
     display: block;
     font-size: 0.85rem;
-    color: #d4a373;
+    color: var(--destaque);
 }
 
 .btn-remover {
@@ -322,4 +457,11 @@ body {
     background: #b02a37;
     color: #fff;
     cursor: pointer;
+    flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+    .moldura-foto {
+        height: 220px;
+    }
 }
