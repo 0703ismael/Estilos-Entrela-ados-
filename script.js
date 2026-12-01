@@ -1,157 +1,203 @@
-let servicos = [
-    { nome: "Nagô Masculina", preco: "60 $", img: "Nagô Masculina.jpg" },
-    { nome: "Nagô Masculina Simples", preco: "50 $", img: "Nagô Masculina simples.jpg" },
-    { nome: "Nagô Masculina Desenho", preco: "80 $", img: "Nagô Masculina Desenho.jpg" },
-    { nome: "Nagô Feminina 1", preco: "35 $", img: "Nago feminina 1.jpg" },
-    { nome: "Trança Nagô Lateral", preco: "25 $", img: "Trança Nagô Lateral.jpg" },
-    { nome: "Box Braids", preco: "280 $", img: "Box braids.jpg" },
-    { nome: "Box Braids Jumbo", preco: "190 $", img: "Box braids jumbo.jpg" },
-    { nome: "Boho Braids", preco: "280 $", img: "Boho Braids.jpg" },
-    { nome: "Gypsy Braids", preco: "380 $", img: "Gypsy Braids.jpg" },
-    { nome: "Fulani Braids", preco: "280 $", img: "Fulani Braids.jpg" },
-    { nome: "Fulani Braids Curta", preco: "200 $", img: "Fulani Braids Curta.jpg" },
-    { nome: "Twist Feminina", preco: "250 $", img: "Twist Feminina.jpg" },
-    { nome: "Twist Feminina Desenho", preco: "200 $", img: "Twist Feminina Desenho.jpg" }
+const SENHA_ADMIN = "1234";
+const CHAVE_SERVICOS = "estilos_entrelacados_servicos_v1";
+const CHAVE_CANAIS = "estilos_entrelacados_canais_v1";
+
+const servicosPadrao = [
+    { id: 1, nome: "Box Braids", preco: "R$ 140,00" },
+    { id: 2, nome: "Knotless", preco: "R$ 170,00" },
+    { id: 3, nome: "Nagô", preco: "R$ 90,00" },
+    { id: 4, nome: "Fulani Braids", preco: "R$ 160,00" }
 ];
 
-function renderizar() {
-    const lista = document.getElementById('lista-servicos');
-    if(!lista) return;
-    lista.innerHTML = '';
-    servicos.forEach((s) => {
-        lista.innerHTML += `
-            <div class="card">
-                <img src="${s.img}">
-                <h3>${s.nome}</h3>
-                <p>${s.preco}</p>
-            </div>`;
-    });
-}
-renderizar();
+const canaisPadrao = {
+    whatsapp: "5599999999999",
+    gmail: "estilosentrelacados@gmail.com"
+};
 
+let servicos = carregarServicos();
+let canais = carregarCanais();
 
-function renderizar() {
-    const lista = document.getElementById('lista-servicos');
-    if(!lista) return;
-    lista.innerHTML = '';
-    servicos.forEach((s) => {
-        lista.innerHTML += `
-            <div class="card">
-                <img src="${s.img}">
-                <h3>${s.nome}</h3>
-                <p>${s.preco}</p>
-            </div>`;
-    });
-}
-renderizar();
-
-
-function renderizar() {
-    const lista = document.getElementById('lista-servicos');
-    if(!lista) return;
-    lista.innerHTML = '';
-    servicos.forEach((s) => {
-        lista.innerHTML += `
-            <div class="card">
-                <img src="${s.img}">
-                <h3>${s.nome}</h3>
-                <p>${s.preco}</p>
-            </div>`;
-    });
-}
-renderizar();
-
-
-function renderizar() {
-    const lista = document.getElementById('lista-servicos');
-    const listaEdicao = document.getElementById('listaEdicao');
-    if(!lista) return;
-    
-    lista.innerHTML = ''; 
-    listaEdicao.innerHTML = '';
-    
-    servicos.forEach((s, i) => {
-        // Renderiza no site
-        lista.innerHTML += `
-            <div class="card">
-                <img src="${s.img}">
-                <h3>${s.nome}</h3>
-                <p>${s.preco}</p>
-            </div>`;
-        
-        // Renderiza na lista de exclusão do Admin
-        listaEdicao.innerHTML += `
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; background:#333; padding:5px; border-radius:5px;">
-                <span>${s.nome}</span>
-                <button onclick="remover(${i})" style="color:white; background:red; border:none; padding:5px 10px; border-radius:3px; cursor:pointer;">Apagar</button>
-            </div>`;
-    });
+function carregarServicos() {
+    const salvo = localStorage.getItem(CHAVE_SERVICOS);
+    return salvo ? JSON.parse(salvo) : [...servicosPadrao];
 }
 
-function abrirAdmin() { document.getElementById('modalAdmin').style.display = 'block'; }
-function fecharAdmin() { 
-    document.getElementById('modalAdmin').style.display = 'none'; 
-    document.getElementById('senhaAdmin').value = ''; 
+function salvarServicos() {
+    localStorage.setItem(CHAVE_SERVICOS, JSON.stringify(servicos));
+}
+
+function carregarCanais() {
+    const salvo = localStorage.getItem(CHAVE_CANAIS);
+    return salvo ? { ...canaisPadrao, ...JSON.parse(salvo) } : { ...canaisPadrao };
+}
+
+function salvarCanaisStorage() {
+    localStorage.setItem(CHAVE_CANAIS, JSON.stringify(canais));
+}
+
+function renderizarServicos() {
+    const grid = document.getElementById("lista-servicos");
+    const select = document.getElementById("tipoTranca");
+    const listaEdicao = document.getElementById("listaEdicao");
+
+    grid.innerHTML = "";
+    select.innerHTML = "";
+    listaEdicao.innerHTML = "";
+
+    servicos.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "card-servico";
+        card.innerHTML = `
+            <h3>${item.nome}</h3>
+            <p class="preco-servico">${item.preco}</p>
+            <button type="button" class="btn-selecionar" onclick="selecionarTranca('${item.nome.replace(/'/g, "\\'")}')">
+                Solicitar este modelo
+            </button>
+        `;
+        grid.appendChild(card);
+
+        const option = document.createElement("option");
+        option.value = `${item.nome} (${item.preco})`;
+        option.textContent = `${item.nome} — ${item.preco}`;
+        select.appendChild(option);
+
+        const linhaAdmin = document.createElement("div");
+        linhaAdmin.className = "item-edicao";
+        linhaAdmin.innerHTML = `
+            <div>
+                <strong>${item.nome}</strong>
+                <span>${item.preco}</span>
+            </div>
+            <button type="button" class="btn-remover" onclick="removerServico(${item.id})">Excluir</button>
+        `;
+        listaEdicao.appendChild(linhaAdmin);
+    });
+
+    const optionOutro = document.createElement("option");
+    optionOutro.value = "Outro modelo (A combinar)";
+    optionOutro.textContent = "Outro modelo — A combinar";
+    select.appendChild(optionOutro);
+}
+
+function selecionarTranca(nomeTranca) {
+    const select = document.getElementById("tipoTranca");
+    for (let i = 0; i < select.options.length; i++) {
+        if (select.options[i].value.startsWith(nomeTranca)) {
+            select.selectedIndex = i;
+            break;
+        }
+    }
+    document.getElementById("formOrcamento").scrollIntoView({ behavior: "smooth" });
+}
+
+function abrirAdmin() {
+    document.getElementById("modalAdmin").style.display = "flex";
+}
+
+function fecharAdmin() {
+    document.getElementById("modalAdmin").style.display = "none";
 }
 
 function verificarSenha() {
-    if(document.getElementById('senhaAdmin').value === "HELLENA07") {
-        document.getElementById('loginAdmin').style.display = 'none';
-        document.getElementById('areaGerenciamento').style.display = 'block';
-    } else { alert("Senha Incorreta!"); }
+    const senhaDigitada = document.getElementById("senhaAdmin").value;
+    if (senhaDigitada === SENHA_ADMIN) {
+        document.getElementById("loginAdmin").style.display = "none";
+        document.getElementById("areaGerenciamento").style.display = "block";
+        document.getElementById("configWhatsapp").value = canais.whatsapp;
+        document.getElementById("configGmail").value = canais.gmail;
+    } else {
+        alert("Senha incorreta.");
+    }
+}
+
+function salvarConfigCanais() {
+    const novoWhats = document.getElementById("configWhatsapp").value.replace(/\D/g, "");
+    const novoEmail = document.getElementById("configGmail").value.trim();
+
+    if (novoWhats) canais.whatsapp = novoWhats;
+    if (novoEmail) canais.gmail = novoEmail;
+
+    salvarCanaisStorage();
+    alert("Canais de contato salvos!");
 }
 
 function adicionarServico() {
-    const nome = document.getElementById('novoNome').value;
-    const preco = document.getElementById('novoPreco').value;
-    const fotoInput = document.getElementById('novaImg');
-    const arquivo = fotoInput.files[0];
+    const nomeInput = document.getElementById("novoNome");
+    const precoInput = document.getElementById("novoPreco");
 
-    if(nome && preco && arquivo) {
-        const leitor = new FileReader();
-        
-        leitor.onload = function(e) {
-            const base64Image = e.target.result;
-            servicos.push({ nome, preco, img: base64Image });
-            localStorage.setItem('trancas_bd', JSON.stringify(servicos));
-            
-            // Limpa campos
-            document.getElementById('novoNome').value = '';
-            document.getElementById('novoPreco').value = '';
-            fotoInput.value = '';
-            
-            renderizar();
-            alert("Salvo com sucesso!");
-        };
-        
-        leitor.readAsDataURL(arquivo);
-    } else {
-        alert("Preencha todos os campos e escolha uma foto!");
+    const nome = nomeInput.value.trim();
+    const preco = precoInput.value.trim();
+
+    if (!nome || !preco) {
+        alert("Preencha o nome da trança e o valor.");
+        return;
     }
+
+    servicos.push({
+        id: Date.now(),
+        nome,
+        preco
+    });
+
+    salvarServicos();
+    renderizarServicos();
+
+    nomeInput.value = "";
+    precoInput.value = "";
 }
 
-function remover(i) {
-    if(confirm("Deseja apagar este serviço?")) {
-        servicos.splice(i, 1);
-        localStorage.setItem('trancas_bd', JSON.stringify(servicos));
-        renderizar();
-    }
+function removerServico(id) {
+    servicos = servicos.filter((item) => item.id !== id);
+    salvarServicos();
+    renderizarServicos();
 }
 
-// Envio para WhatsApp
-document.getElementById('formOrcamento').onsubmit = function(e) {
+function atualizarCanalVisual() {
+    const escolhido = document.querySelector('input[name="canalContato"]:checked').value;
+    const btn = document.getElementById("btnEnviarContato");
+    const cards = document.querySelectorAll(".canal-card");
+
+    cards.forEach((card) => {
+        const input = card.querySelector('input[name="canalContato"]');
+        card.classList.toggle("ativo", input.checked);
+    });
+
+    btn.textContent = escolhido === "gmail" ? "Enviar via Gmail" : "Enviar via WhatsApp";
+}
+
+function copiarCatalogoJS() {
+    const texto = `const servicosPadrao = ${JSON.stringify(servicos, null, 4)};`;
+    navigator.clipboard.writeText(texto).then(() => {
+        alert("Código da lista copiado! Cole no início do script.js para deixar fixo no GitHub.");
+    });
+}
+
+document.getElementById("formOrcamento").addEventListener("submit", function (e) {
     e.preventDefault();
-    const nome = document.getElementById('nome').value;
-    const contato = document.getElementById('whatsapp').value;
-    const modelo = document.getElementById('tipoTranca').value;
-    const msg = document.getElementById('mensagem').value;
-    
-    const texto = `Olá! Quero um orçamento.\n*Nome:* ${nome}\n*Contato:* ${contato}\n*Modelo:* ${modelo}\n*Obs:* ${msg}`;
-    
-    // COLOQUE SEU NÚMERO ABAIXO (Exemplo: 55 + DDD + NUMERO)
-    const meuZap = "5599992119096"; 
-    
-    window.open(`https://wa.me/${meuZap}?text=${encodeURIComponent(texto)}`, '_blank');
-};
 
-renderizar();
+    const nome = document.getElementById("nome").value.trim();
+    const contatoCliente = document.getElementById("contatoCliente").value.trim();
+    const tipoTranca = document.getElementById("tipoTranca").value;
+    const mensagem = document.getElementById("mensagem").value.trim();
+    const canal = document.querySelector('input[name="canalContato"]:checked').value;
+
+    const textoResumo =
+        `Olá! Gostaria de solicitar um orçamento no Estilos Entrelaçados.\n` +
+        `Nome: ${nome}\n` +
+        `Contato do cliente: ${contatoCliente}\n` +
+        `Modelo/Valor: ${tipoTranca}\n` +
+        `Detalhes: ${mensagem || "Não informado"}`;
+
+    if (canal === "whatsapp") {
+        const urlWhats = `https://wa.me/${canais.whatsapp}?text=${encodeURIComponent(textoResumo)}`;
+        window.open(urlWhats, "_blank");
+    } else {
+        const assunto = encodeURIComponent(`Orçamento de Tranças - ${nome}`);
+        const corpo = encodeURIComponent(textoResumo);
+        const urlGmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(canais.gmail)}&su=${assunto}&body=${corpo}`;
+        window.open(urlGmail, "_blank");
+    }
+});
+
+renderizarServicos();
+atualizarCanalVisual();
