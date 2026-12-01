@@ -234,7 +234,7 @@ body {
 .modal-content {
     position: relative;
     width: 100%;
-    max-width: 460px;
+    max-width: 480px;
     max-height: 88vh;
     overflow-y: auto;
     background: #1d1815;
@@ -251,6 +251,15 @@ body {
     cursor: pointer;
 }
 
+.aviso-publicacao {
+    margin-top: 8px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: rgba(230, 184, 138, 0.12);
+    color: #e8d8c8;
+    font-size: 0.85rem;
+}
+
 .bloco-config {
     margin-top: 18px;
     padding-top: 16px;
@@ -260,13 +269,19 @@ body {
     gap: 10px;
 }
 
-.modal-content input {
+.modal-content input,
+.caixa-codigo {
     width: 100%;
     padding: 10px 12px;
     border-radius: 8px;
     border: 1px solid #3a312b;
     background: #12100e;
     color: #fff;
+}
+
+.caixa-codigo {
+    font-family: monospace;
+    font-size: 0.78rem;
 }
 
 .btn-primario,
