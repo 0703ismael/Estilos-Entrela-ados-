@@ -8,13 +8,20 @@
 </head>
 <body>
 
-    <nav>
-        <img src="logo.png" alt="Logo" class="logo-img">
-        <button type="button" onclick="abrirAdmin()" class="btn-admin-nav">⚙️ Admin</button>
+    <nav class="navbar">
+        <span class="marca-texto">Estilos Entrelaçados</span>
+        <button type="button" onclick="abrirAdmin()" class="btn-admin-moderno">
+            <span class="icone-admin">⚙️</span>
+            <span>Admin</span>
+        </button>
     </nav>
 
-    <header id="home">
-        <img src="banner.jpg" alt="Banner" class="banner-principal">
+    <header id="home" class="hero-clean">
+        <div class="hero-conteudo">
+            <span class="badge-studio">Afro Studio</span>
+            <h1>Arte, identidade e cuidado em cada trança</h1>
+            <p>Escolha seu modelo, confira os valores e fale conosco direto pelo canal de sua preferência.</p>
+        </div>
     </header>
 
     <section class="container">
@@ -26,15 +33,24 @@
         <h2 class="titulo-secao">Solicitar Orçamento</h2>
         <form id="formOrcamento" class="form-style">
             <input type="text" id="nome" placeholder="Seu Nome" required>
-            <input type="tel" id="whatsapp" placeholder="Seu Contato" required>
-            <select id="tipoTranca">
-                <option value="Box Braids">Box Braids</option>
-                <option value="Knotless">Knotless</option>
-                <option value="Nagô">Nagô</option>
-                <option value="Outro">Outro modelo</option>
-            </select>
-            <textarea id="mensagem" placeholder="Detalhes do pedido..."></textarea>
-            <button type="submit" class="btn-send">Enviar para WhatsApp</button>
+            <input type="text" id="contatoCliente" placeholder="Seu WhatsApp ou E-mail" required>
+
+            <select id="tipoTranca"></select>
+
+            <label class="label-canal">Como deseja entrar em contato?</label>
+            <div class="opcoes-canal">
+                <label class="canal-card ativo">
+                    <input type="radio" name="canalContato" value="whatsapp" checked onchange="atualizarCanalVisual()">
+                    <span>WhatsApp</span>
+                </label>
+                <label class="canal-card">
+                    <input type="radio" name="canalContato" value="gmail" onchange="atualizarCanalVisual()">
+                    <span>Gmail</span>
+                </label>
+            </div>
+
+            <textarea id="mensagem" placeholder="Detalhes do pedido (comprimento, cor, data desejada...)"></textarea>
+            <button type="submit" id="btnEnviarContato" class="btn-send">Enviar via WhatsApp</button>
         </form>
     </section>
 
@@ -42,22 +58,36 @@
         <div class="modal-content">
             <span onclick="fecharAdmin()" class="close">&times;</span>
             <h3>Acesso Restrito</h3>
+
             <div id="loginAdmin">
                 <p>Digite a senha para gerenciar:</p>
-                <input type="password" id="senhaAdmin" placeholder="Senha" style="width: 100%; padding: 12px; margin-bottom: 10px; border: 1px solid #7a4a2e; border-radius: 5px;">
-                <button onclick="verificarSenha()" style="width: 100%; padding: 12px; background: #7a4a2e; color: white; border: none; border-radius: 5px;">Entrar</button>
+                <input type="password" id="senhaAdmin" placeholder="Senha">
+                <button type="button" onclick="verificarSenha()" class="btn-primario">Entrar</button>
             </div>
+
             <div id="areaGerenciamento" style="display:none;">
                 <h4>Painel Admin</h4>
-                <input type="text" id="novoNome" placeholder="Nome da Trança" style="width: 100%; margin-bottom: 10px; padding: 10px;">
-                <input type="text" id="novoPreco" placeholder="Preço (ex: R$ 150)" style="width: 100%; margin-bottom: 10px; padding: 10px;">
-                
-                <label style="display:block; margin-bottom: 5px;">Escolher Foto da Galeria:</label>
-                <input type="file" id="novaImg" accept="image/*" style="width: 100%; margin-bottom: 15px; background: #333; color: #fff; padding: 5px;">
-                
-                <button onclick="adicionarServico()" style="width: 100%; background: #28a745; color: white; border: none; padding: 12px; border-radius: 5px; font-weight: bold;">Salvar Trança</button>
-                <hr style="margin: 20px 0; border: 0.5px solid #444;">
+
+                <div class="bloco-config">
+                    <h5>Canais de Atendimento</h5>
+                    <input type="text" id="configWhatsapp" placeholder="WhatsApp com DDI e DDD (ex: 5599999999999)">
+                    <input type="email" id="configGmail" placeholder="E-mail do estúdio (ex: studio@gmail.com)">
+                    <button type="button" onclick="salvarConfigCanais()" class="btn-secundario">Salvar Canais</button>
+                </div>
+
+                <div class="bloco-config">
+                    <h5>Adicionar Nova Trança</h5>
+                    <input type="text" id="novoNome" placeholder="Nome da Trança (ex: Box Braids)">
+                    <input type="text" id="novoPreco" placeholder="Valor (ex: R$ 150,00)">
+                    <button type="button" onclick="adicionarServico()" class="btn-sucesso">Salvar Trança</button>
+                </div>
+
                 <div id="listaEdicao"></div>
+
+                <div class="bloco-config">
+                    <h5>Exportar para o código fixo</h5>
+                    <button type="button" onclick="copiarCatalogoJS()" class="btn-secundario">Copiar Lista em JS</button>
+                </div>
             </div>
         </div>
     </div>
