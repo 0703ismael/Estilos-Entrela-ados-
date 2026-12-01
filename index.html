@@ -3,29 +3,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Estilos Entrelaçados - Afro Studio</title>
+    <title>Entrelaçados - Afro Studio</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="tema-noite">
+
+    <div class="ornamento-topo"></div>
 
     <nav class="navbar">
-        <span class="marca-texto">Estilos Entrelaçados</span>
-        <button type="button" onclick="abrirAdmin()" class="btn-admin-moderno">
-            <span class="icone-admin">⚙️</span>
-            <span>Admin</span>
-        </button>
+        <div class="marca-grupo">
+            <span class="simbolo-marca">✦</span>
+            <span class="marca-texto">Entrelaçados</span>
+        </div>
+
+        <div class="acoes-nav">
+            <button type="button" onclick="alternarTema()" id="btnTema" class="btn-tema" title="Alternar entre Dia e Noite">
+                <span id="iconeTema">☀️</span>
+                <span id="textoTema">Dia</span>
+            </button>
+
+            <button type="button" onclick="abrirAdmin()" class="btn-admin-moderno">
+                <span class="icone-admin">⚙️</span>
+                <span>Admin</span>
+            </button>
+        </div>
     </nav>
 
     <header id="home" class="hero-clean">
         <div class="hero-conteudo">
-            <span class="badge-studio">Afro Studio</span>
+            <span class="badge-studio">✦ Afro Studio • Tranças &amp; Estilo ✦</span>
             <h1>Arte, identidade e cuidado em cada trança</h1>
             <p>Escolha seu modelo, confira os valores e fale conosco direto pelo canal de sua preferência.</p>
+            <div class="divisor-ornamental"><span>❖</span></div>
         </div>
     </header>
 
     <section class="container">
-        <h2 class="titulo-secao">Nossas Tranças</h2>
+        <div class="cabecalho-secao">
+            <h2 class="titulo-secao">Nossas Tranças</h2>
+            <p class="subtitulo-secao">Galeria organizada com enquadramento completo de cada modelo</p>
+        </div>
         <div id="lista-servicos" class="grid-servicos"></div>
     </section>
 
@@ -54,6 +71,10 @@
         </form>
     </section>
 
+    <footer class="rodape">
+        <p>✦ Estilos Entrelaçados — Afro Studio ✦</p>
+    </footer>
+
     <div id="modalAdmin" class="modal">
         <div class="modal-content">
             <span onclick="fecharAdmin()" class="close">&times;</span>
@@ -61,38 +82,29 @@
 
             <div id="loginAdmin">
                 <p>Digite a senha para gerenciar:</p>
-                <input type="password" id="senhaAdmin" placeholder="Senha (123456)">
+                <input type="password" id="senhaAdmin" placeholder="Senha">
                 <button type="button" onclick="verificarSenha()" class="btn-primario">Entrar</button>
             </div>
 
             <div id="areaGerenciamento" style="display:none;">
-                <h4>Painel Admin (Modo Publicação)</h4>
-                <p class="aviso-publicacao">
-                    As alterações feitas aqui preparam o catálogo da sessão. Para que <strong>todos os visitantes</strong> vejam no link do GitHub Pages, clique em <strong>Copiar Código do script.js</strong> e cole no arquivo <code>script.js</code> no GitHub.
-                </p>
+                <h4>Painel Admin</h4>
 
                 <div class="bloco-config">
                     <h5>Canais de Atendimento</h5>
                     <input type="text" id="configWhatsapp" placeholder="WhatsApp com DDI e DDD (ex: 5599999999999)">
                     <input type="email" id="configGmail" placeholder="E-mail do estúdio (ex: studio@gmail.com)">
-                    <button type="button" onclick="salvarConfigCanais()" class="btn-secundario">Atualizar Canais na Prévia</button>
+                    <button type="button" onclick="salvarConfigCanais()" class="btn-secundario">Salvar Canais</button>
                 </div>
 
                 <div class="bloco-config">
                     <h5>Adicionar Nova Trança</h5>
                     <input type="text" id="novoNome" placeholder="Nome da Trança (ex: Box Braids)">
                     <input type="text" id="novoPreco" placeholder="Valor (ex: R$ 150,00)">
-                    <input type="url" id="novaFotoUrl" placeholder="Link da foto (opcional — https://...)">
-                    <button type="button" onclick="adicionarServico()" class="btn-sucesso">Adicionar na Prévia</button>
+                    <input type="url" id="novaFotoUrl" placeholder="Link da foto (https://...)">
+                    <button type="button" onclick="adicionarServico()" class="btn-sucesso">Salvar Trança</button>
                 </div>
 
                 <div id="listaEdicao"></div>
-
-                <div class="bloco-config">
-                    <h5>Publicar para todos verem no site</h5>
-                    <button type="button" onclick="copiarScriptCompleto()" class="btn-primario">Copiar Código do script.js</button>
-                    <textarea id="codigoExportado" class="caixa-codigo" rows="6" readonly placeholder="O código completo do script.js aparecerá aqui ao clicar em copiar..."></textarea>
-                </div>
             </div>
         </div>
     </div>
