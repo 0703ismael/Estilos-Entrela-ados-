@@ -61,18 +61,21 @@
 
             <div id="loginAdmin">
                 <p>Digite a senha para gerenciar:</p>
-                <input type="password" id="senhaAdmin" placeholder="Senha">
+                <input type="password" id="senhaAdmin" placeholder="Senha (123456)">
                 <button type="button" onclick="verificarSenha()" class="btn-primario">Entrar</button>
             </div>
 
             <div id="areaGerenciamento" style="display:none;">
-                <h4>Painel Admin</h4>
+                <h4>Painel Admin (Modo Publicação)</h4>
+                <p class="aviso-publicacao">
+                    As alterações feitas aqui preparam o catálogo da sessão. Para que <strong>todos os visitantes</strong> vejam no link do GitHub Pages, clique em <strong>Copiar Código do script.js</strong> e cole no arquivo <code>script.js</code> no GitHub.
+                </p>
 
                 <div class="bloco-config">
                     <h5>Canais de Atendimento</h5>
                     <input type="text" id="configWhatsapp" placeholder="WhatsApp com DDI e DDD (ex: 5599999999999)">
                     <input type="email" id="configGmail" placeholder="E-mail do estúdio (ex: studio@gmail.com)">
-                    <button type="button" onclick="salvarConfigCanais()" class="btn-secundario">Salvar Canais</button>
+                    <button type="button" onclick="salvarConfigCanais()" class="btn-secundario">Atualizar Canais na Prévia</button>
                 </div>
 
                 <div class="bloco-config">
@@ -80,14 +83,15 @@
                     <input type="text" id="novoNome" placeholder="Nome da Trança (ex: Box Braids)">
                     <input type="text" id="novoPreco" placeholder="Valor (ex: R$ 150,00)">
                     <input type="url" id="novaFotoUrl" placeholder="Link da foto (opcional — https://...)">
-                    <button type="button" onclick="adicionarServico()" class="btn-sucesso">Salvar Trança</button>
+                    <button type="button" onclick="adicionarServico()" class="btn-sucesso">Adicionar na Prévia</button>
                 </div>
 
                 <div id="listaEdicao"></div>
 
                 <div class="bloco-config">
-                    <h5>Exportar para o código fixo</h5>
-                    <button type="button" onclick="copiarCatalogoJS()" class="btn-secundario">Copiar Lista em JS</button>
+                    <h5>Publicar para todos verem no site</h5>
+                    <button type="button" onclick="copiarScriptCompleto()" class="btn-primario">Copiar Código do script.js</button>
+                    <textarea id="codigoExportado" class="caixa-codigo" rows="6" readonly placeholder="O código completo do script.js aparecerá aqui ao clicar em copiar..."></textarea>
                 </div>
             </div>
         </div>
